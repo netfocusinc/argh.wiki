@@ -31,6 +31,45 @@ This is a lot more useful than directly accessing the `$argv` array, however it 
 
 ## Argh!
 
-Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept. Argh uses the name _Parameters_ to refer to these options. Parameters can take on many types. There are parameters for boolean values, strings, lists, etc. Parameters are **named** (e.g. "message") and can have **flags** (e.g. -m) and **default** values.
+Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept.
 
+### Parameters
+
+Argh uses the name _Parameters_ to refer to these options. Parameters can take on many types. There are parameters for boolean values, strings, lists, etc. Parameters are **named** (e.g. "message") and can have **flags** (e.g. -m) and **default** values.
+
+Example:
+```
+// Construct a new String parameter for a "message" option
+$message = StringParameter::createWithAttributes([
+    'name' => 'message',
+    'flag' => 'm',
+    'default' => 'Default Message'
+  ]
+);
+```
+
+### Language Rules
+
+Argh uses a language composed of _Rules_ that help it to interpret the contents of PHP's `$argv[]` array.
+
+Each rule defines the syntax for a different style of command line argument.
+
+Examples:
+```
+-m 'Hello World!'
+-xvf
+-G xvf -ids [18,22,45]
+```
+### Interprets Command Line Arguments
+
+Argh interprets PHP's `$argv[]` array using the _Parameters_ you define, and makes the values of these parameters available to your script at run-time via convenient object syntax.
+
+Example:
+```
+$argh->m
+
+$argh->message
+
+foreach($argh->ids)
+```
 
