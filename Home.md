@@ -1,3 +1,4 @@
-# Welcome to the Argh wiki!
+# Argh! - The Argument Helper for PHP CLI
 
-This wiki will be the home of detailed documentation for Argh
+Wiki wiki, wiki wiki.
+
