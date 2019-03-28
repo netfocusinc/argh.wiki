@@ -18,7 +18,7 @@ Argh! by Benjamin Hough, Net Focus Inc.
 **Your PHP CLI script is invoked with command line arguments**
 
 ```
-$ php myprogram.php -m 'Hello World!'
+$ php myprogram.php --message='Hello World!'
 ```
 
 **Use Argh in your PHP script to interpret command line arguments**
@@ -66,7 +66,7 @@ Argh! by Benjamin Hough, Net Focus Inc.
 **Your PHP CLI script is invoked with command line arguments**
 
 ```
-$ php myprogram.php -m 'Hello World!'
+$ php myprogram.php --message='Hello World!'
 ```
 
 **Use Argh in your PHP script to interpret command line arguments**
