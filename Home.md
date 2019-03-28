@@ -8,26 +8,21 @@ Argh makes it easy to interpret command line arguments. You define the parameter
 
 ## Documentation
 
+- You are here! [Github Project Wiki](Home)
 - [Argh! Homepage](https://www.netfocusinc.com/argh)
-- [Github Project Wiki](Home) - You are here!
 - [Github Project README](https://github.com/netfocusinc/argh/blob/master/README.md)
 - PHPDocs ... Coming soon ...
 
-## Installation
+## Contents
 
-Argh can be installed with [Composer](https://getcomposer.org/), or as a [Phar Archive](https://www.php.net/manual/en/phar.using.intro.php)
+Use the navigation side-bar for quick access to this wiki's pages.
 
-[Installing Argh!](Installation)
-
-## How to Use
-
-## Parameters
-
-## Arguments
-
-## Examples
-
-## Custom Rules
-
-## How it Works
+- [Installation](Installation)
+- [Using Argh](Usage)
+- [Language Rules](Rules)
+- [Parameters](Parameters)
+- [Arguments](Arguments)
+- [Examples](Examples)
+- [Custom Rules](Customizing)
+- [How it Works][Implementation]
 
