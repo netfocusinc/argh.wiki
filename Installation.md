@@ -1,6 +1,6 @@
 # Installing Argh
 
-Argh can be installed with [Composer](https://getcomposer.org) or as a [Phar Archive](https://www.php.net/manual/en/phar.using.intro.php). Using Composer is the preferred method. If you used Composer yet, it's time to give it a try. The effort required to learn Composer is well worth it!
+Argh can be installed with [Composer](https://getcomposer.org) or as a [Phar Archive](https://www.php.net/manual/en/phar.using.intro.php). Using Composer is the preferred method. If you haven't started using Composer yet, it's time to give it a try. The effort required to learn Composer is well worth it!
 
 ## Composer Installation
 
@@ -40,8 +40,10 @@ $argh = new Argh(
   ]
 );
 
+
+// PHP auto registers the $argv array with any command line arguments used to invoke your script
+
 // Argh interprets PHP's $argv array using the Parameters you defined
-// NOTE: PHP auto registers the $argv array with any command line arguments used to invoke your script
 $argh->parse($argv);
 
 // Access the run-time values of command line arguments
