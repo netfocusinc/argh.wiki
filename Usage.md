@@ -1,4 +1,4 @@
-# Using Argh
+# Argh! 101
 
 ## Purpose
 
@@ -52,13 +52,16 @@ $message = StringParameter::createWithAttributes([
 
 Argh uses a language composed of _Rules_ that help it to interpret the contents of PHP's `$argv[]` array.
 
-Each rule defines the syntax for a different style of command line argument.
+Each rule defines the syntax for a different style of command line argument. Argh understands lots of different styles of command line syntax, and allows you to define your own custom styles to fit your needs.
 
 Examples:
 ```
+xvf
 -m 'Hello World!'
--xvf
--G xvf -ids [18,22,45]
+-force
+-ids [18,22,45]
+--log=/path/to/somewhere
+help
 ```
 ### Interprets Command Line Arguments
 
@@ -70,6 +73,30 @@ $argh->m
 
 $argh->message
 
+if($argh->f)
+
 foreach($argh->ids)
+```
+
+## More Options
+
+Argh introduces new concepts like boolean parameters, lists, commands. It allows you to define default values for parameters or restrict the values of a parameter to a pre-defined set of options. Arguments can be specified on the command line in any order.
+
+# How to Use
+
+First, you need to [install Argh](Installation). Then, import Argh in your PHP CLI script. This process differs a bit depending on the install method you choose. The examples below all assume you've installed Argh using [Composer](https://getcomposer.org).
+
+## Your PHP CLI Script is Invoked
+
+```
+$ php myprogram.php -m 'Hello World!'
+```
+
+## Your Script Defines a Parameter for Each Option it Needs to Accept
+
+```
+<?php
+
+
 ```
 
