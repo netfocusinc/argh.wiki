@@ -52,4 +52,47 @@ echo $argh->message; // Hello World!
 
 ## Phar Archive Installation
 
+- Download the latest [Argh Phar Archive](https://github.com/netfocusinc/argh/releases).
+- Save argh.phar somewhere in your `include_path`
+
+```
+$ cd path/to/argh
+$ php argh.phar about
+Argh! by Benjamin Hough, Net Focus Inc.
+```
+
 ## Basic Usage with Phar Archive Installation
+
+**Your PHP CLI script is invoked with command line arguments**
+
+```
+$ php myprogram.php -m 'Hello World!'
+```
+
+**Use Argh in your PHP script to interpret command line arguments**
+
+```
+<?php
+
+// Require Argh Phar Archive
+require_once 'argh.phar';
+
+// Create aliases from Argh's namespace
+use netfocusinc\argh\Argh;
+use netfocusinc\argh\StringParameter;
+
+// Create a new Argh instance
+$argh = new Argh(
+  [
+    StringParameter::createWithAttributes( [ 'name' => 'message' ] )
+  ]
+);
+
+// PHP auto registers the $argv array with any command line arguments used to invoke your script
+
+// Argh interprets PHP's $argv array using the Parameters you defined
+$argh->parse($argv);
+
+// Access the run-time values of command line arguments
+echo $argh->message; // Hello World!
+```
