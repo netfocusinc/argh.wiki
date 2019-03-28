@@ -15,13 +15,13 @@ Argh! by Benjamin Hough, Net Focus Inc.
 
 ## Basic Usage with Composer Installation
 
-** Your PHP CLI script is invoked with command line arguments **
+**Your PHP CLI script is invoked with command line arguments**
 
 ```
 $ php myprogram.php -m 'Hello World!'
 ```
 
-** Use Argh in your PHP script to interpret command line arguments **
+**Use Argh in your PHP script to interpret command line arguments**
 
 ```
 <?php
