@@ -161,7 +161,7 @@ try
       echo $argh->message . PHP_EOL;
       break;
     default:
-      echo 'Try $ php ' . $argh->argv(0) . ' help' . PHP_EOL;
+      echo 'Try $ php myprogram.php help' . PHP_EOL;
   }
 
 }
