@@ -25,7 +25,7 @@ The `$argv[]` array can be used to directly access command line arguments in you
 
 ### getopt()
 
-The PHP native [getopt()](https://www.php.net/manual/en/function.getopt.php) function improves ease of access to command line arguments. The function accepts a simple list of "short" (e.g. -x) or "long" options to accept, and returns an array of (option,argument) pairs, where the _option_ corresponds to one of the options you specified, and the _argument_ corresponds to a value entered on the command line.
+The PHP native [getopt()](https://www.php.net/manual/en/function.getopt.php) function improves ease of access to command line arguments. The function accepts a simple list of "short" (e.g. -x) or "long" options to accept, and returns an array of option=argument pairs, where the _option_ corresponds to one of the options you specified, and the _argument_ corresponds to a value entered on the command line.
 
 This is a lot more useful than directly accessing the `$argv` array, however it is still limited in its usefulness. It strictly limits the format that command line arguments must be entered, or it won't work. 
 
