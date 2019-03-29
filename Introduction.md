@@ -31,7 +31,16 @@ This is a lot more useful than directly accessing the `$argv` array, however it 
 
 ## Argh!
 
+Argh allows you more control and more options over how your CLI script can handle command line arguments. 
+
+Some of the things you can do with Argh include:
+- Accept all different types of syntax for arguments
+- Use _unmarked_ arguments (e.g. no dashes required)
+- Boolean options that can be switched on/off with flags (e.g. `d` `-d` `-debug` `--debug` `-d 1`
+
 Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept.
+
+
 
 ### Parameters
 
