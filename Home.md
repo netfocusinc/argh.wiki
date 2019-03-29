@@ -17,6 +17,7 @@ Argh makes it easy to interpret command line arguments. You define the parameter
 
 Use the navigation side-bar for quick access to this wiki's pages.
 
+- [Argh! 101](Introduction)
 - [Installation](Installation)
 - [Using Argh](Usage)
 - [Language Rules](Rules)
