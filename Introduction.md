@@ -48,7 +48,7 @@ Similarly to using `getopt()`, when you use Argh you specify the _options_ that 
 
 ### Parameters
 
-Argh uses the concept of a **Parameter** to refer to these options. Parameters can take on many types. There are parameters for boolean values, strings, lists, commands, etc. Parameters are _named_ (e.g. "message") and can have _flags_ (e.g. -m) and _default_ values. They can also have a _description_ that is used to create a _usage_ guide with `$argh->usage()`.
+Argh uses the concept of a **Parameter** to refer to the _options_ a CLI script can accept as command line arguments. Parameters can take on many types. There are parameters for boolean values, strings, ints, lists, commands, variables. Parameters are _named_ (e.g. "message") and can have _flags_ (e.g. -m) and _default_ values. They can also have a _description_ that is used to create a _usage_ guide with `$argh->usage()`.
 
 Example:
 ```
@@ -94,7 +94,117 @@ if($argh->f)
 foreach($argh->ids)
 ```
 
-## More Options
+## Argh in Action
 
-Argh introduces new concepts like boolean parameters, lists, commands. It allows you to define default values for parameters or restrict the values of a parameter to a pre-defined set of options. Arguments can be specified on the command line in any order.
+The following is an example of how Argh might be used in a real world PHP CLI script. This example assumes Argh was installed with Composer.
 
+```
+<?php
+/* myprogram.php */
+
+include 'vendor/autoload.php';
+
+use netfocusinc\argh\Argh;
+use netfocusinc\argh\ArghException;
+use netfocusinc\argh\BooleanParameter;
+use netfocusinc\argh\CommandParameter;
+use netfocusinc\argh\StringParameter;
+
+try
+{
+  // Construct a new Argh and define parameters
+  $argh = new Argh(
+    [
+      BooleanParameter::createWithAttributes(
+        [
+          'name'=>'verbose',
+          'flag'=>'v',
+          'default'=>FALSE,
+          'description'=>'Print more detailed messages'
+        ]
+      ),
+      CommandParameter::createWithAttributes(
+        [
+          'name'=>'command',
+          'flag'=>'c',
+          'default'=>'help',
+          'options'=>['about','help','shout']
+        ]
+      ),
+      StringParameter::createWithAttributes(
+        [
+          'name'=>'message',
+          'flag'=>'m',
+          'default'=>'TYPE A MESSAGE!',
+          'description'=>'A message to SHOUT'
+        ]
+      ),    
+    ]
+  );
+
+  // Let Argh interpret command line arguments
+  $argh->parseArguments($argv);
+
+  // Extra verbose message
+  if($argh->verbose) echo 'Command: ' . $argh->command . PHP_EOL;
+  if($argh->verbose) echo 'Message: ' . $argh->message . PHP_EOL;
+
+  switch($argh->command)
+  {
+    case 'about':
+      echo 'Argh! Example v1.0.0 by Me' . PHP_EOL;
+      break;
+    case 'help':
+      echo $argh->usage();
+      break;
+    case 'shout':
+      echo $argh->message . PHP_EOL;
+      break;
+    default:
+      echo 'Try $ php ' . $argh->argv(0) . ' help' . PHP_EOL;
+  }
+
+}
+catch(Exception $arghException)
+{
+  echo $arghException->getMessage() . PHP_EOL;
+  echo $argh->usage() . PHP_EOL;
+}
+
+```
+
+## Example Output
+
+```
+$ php myprogram.php
+? Try: php myprogram.php help
+```
+
+```
+$ php myprogram.php help
+Usage: myprogram.php
+
+COMMANDS:
+about
+help
+shout
+
+OPTIONS:
+-m    --message    A message to SHOUT
+-v    --verbose    Print more detailed messages 
+```
+
+```
+$ php myprogram.php shout
+TYPE A MESSAGE!
+```
+
+```
+$ php myprogram.php shout -m 'Hello World!'
+Hello World!
+```
+
+```
+$ php myprogram.php about
+Argh! Example v1.0.0 by Me
+```
