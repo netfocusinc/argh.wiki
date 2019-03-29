@@ -1,6 +1,8 @@
 # How to Use Argh
 
-First, you need to [install Argh](Installation). The examples below all assume you've installed Argh using [Composer](https://getcomposer.org).
+## Install Argh
+
+First, you need to [install Argh](Installation), using Composer or our [Phar Archive](https://github.com/netfocusinc/argh/releases)
 
 ## Your PHP CLI Script is Invoked
 
@@ -10,28 +12,28 @@ $ php myprogram.php -m 'Hello World!'
 
 ## Import Argh into your PHP CLI Script
 
-Example for Composer installations:
+For Composer installations:
 ```
 include 'vendor/autoload.php';
 ```
 
-Example for Phar Archive installations:
+For Phar Archive installations:
 ```
 require_once 'argh.phar';
 ```
 
 ## Alias the Argh namespace (optional)
 
-Creating aliases to the Argh classes that you want to use in your script, makes it convenient to reference them without using the `netfocusinc\argh' namesspace.
+Creating aliases to the Argh classes that you want to use in your script, makes it convenient to reference them without repeating the `netfocusinc\argh' namespace.
 
 ```
 use netfocusinc\argh\Argh;
 use netfocusinc\argh\StringParameter;
 ```
 
-## Your Script Defines a Parameter for Each Option it Needs to Accept
+## Defines Parameters for the Options You Need
 
-In this example, we will define a single "message" parameter, using the StringParameter class. Argh defines different types of parameters to fill specific needs (e.g. booleans, strings, commands). Read more about [different types of parameters](Parameters)
+In this example, we will define a single "message" Parameter, using the StringParameter class. Argh defines different types of Parameters to fill specific needs (e.g. booleans, strings, commands). Read more about [different types of parameters](Parameters)
 
 ```
 // Create a new StringParameter
