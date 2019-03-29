@@ -37,14 +37,14 @@ Some of the things you can do with Argh include:
 - Accept all different types of syntax for arguments
 - Use _unmarked_ arguments (e.g. no dashes required)
 - Boolean options that can be switched on/off with flags (e.g. `d` `-d` `-debug`)
-- Use multiple boolean flags together, with or without dashes (e.g. `-xvf` or `xvf`
+- Use multiple boolean flags together, with or without dashes (e.g. `-xvf` or `xvf`)
 - Accept lists of values (e.g. `--ids=[1,22,45,67]`)
 - Define default values for parameters, when none is given on the command line
 - Handle _commands_ (e.g. `help` or `anything`)
 - Accept _unmarked_ variables without dashes or option names (e.g. `$ php myprogram.php hello`)
 - Create _usage_ guide for your CLI script with `$argh->usage()`
 
-Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept. 
+Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept. When using Argh, this is accomplished with _Parameters_.
 
 ### Parameters
 
