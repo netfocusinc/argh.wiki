@@ -82,21 +82,3 @@ foreach($argh->ids)
 
 Argh introduces new concepts like boolean parameters, lists, commands. It allows you to define default values for parameters or restrict the values of a parameter to a pre-defined set of options. Arguments can be specified on the command line in any order.
 
-# How to Use
-
-First, you need to [install Argh](Installation). Then, import Argh in your PHP CLI script. This process differs a bit depending on the install method you choose. The examples below all assume you've installed Argh using [Composer](https://getcomposer.org).
-
-## Your PHP CLI Script is Invoked
-
-```
-$ php myprogram.php -m 'Hello World!'
-```
-
-## Your Script Defines a Parameter for Each Option it Needs to Accept
-
-```
-<?php
-
-
-```
-
