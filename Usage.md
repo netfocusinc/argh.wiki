@@ -43,9 +43,6 @@ $messageParameter = StringParameter::createWithAttributes(
     'flag' => 'm'
   ]
 );
-
-// Put the new parameter in an array
-$params = array($messageCenter);
 ```
 
 ## Construct a New Argh Object Instance
@@ -53,7 +50,7 @@ $params = array($messageCenter);
 Arghs constructor accepts an array of Parameters.
 
 ```
-$argh = new Argh( $params );
+$argh = new Argh( [$messageParameter] );
 ```
 
 ## Ask Argh to Interpret Command Line Arguments
