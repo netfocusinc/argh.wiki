@@ -62,6 +62,8 @@ $message = StringParameter::createWithAttributes([
 );
 ```
 
+More about Argh [Parameters](Parameters).
+
 ### Language Rules
 
 Argh uses a language composed of _Rules_ that help it to interpret the contents of PHP's `$argv[]` array.
