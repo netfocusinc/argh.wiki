@@ -15,8 +15,8 @@ Each element of the `$argv[]` array contains a "word" (or token) from the comman
 Example: 
 ```
 $argv[
-  0 => myprogram.php
-  1 => -m
+  0 => myprogram.php,
+  1 => -m,
   2 => Hello World!
 ]
 ```
