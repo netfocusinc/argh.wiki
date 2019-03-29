@@ -24,30 +24,40 @@ require_once 'argh.phar';
 
 ## Alias the Argh namespace (optional)
 
-Creating aliases to the Argh classes that you want to use in your script, makes it convenient to reference them without repeating the `netfocusinc\argh' namespace.
+Creating aliases to the Argh classes that you want to use in your script, makes it convenient to reference them without repeating the `netfocusinc\argh` namespace.
 
 ```
 use netfocusinc\argh\Argh;
 use netfocusinc\argh\StringParameter;
 ```
 
-## Defines Parameters for the Options You Need
+## Define a Parameter for Every Option
 
-In this example, we will define a single "message" Parameter, using the StringParameter class. Argh defines different types of Parameters to fill specific needs (e.g. booleans, strings, commands). Read more about [different types of parameters](Parameters)
+In this example, we will define a single _message_ `Parameter`, using the `StringParameter` class. Once this is defined, your CLI program is ready to accept values for a _message_ on the command line.
+
+Example:
+```
+-m 'Hello World!'
+--message='Hello World!'
+```
+
+Argh defines different types of Parameters to fill specific needs (e.g. booleans, strings, commands). Read more about [different types of parameters](Parameters)
 
 ```
 // Create a new StringParameter
 $messageParameter = StringParameter::createWithAttributes(
   [
     'name' => 'message',
-    'flag' => 'm'
+    'flag' => 'm',
+    'required' => FALSE,
+    'description' => 'A message to echo'
   ]
 );
 ```
 
 ## Construct a New Argh Object Instance
 
-Arghs constructor accepts an array of Parameters.
+Argh's constructor accepts an array of Parameters.
 
 ```
 $argh = new Argh( [$messageParameter] );
@@ -55,7 +65,7 @@ $argh = new Argh( [$messageParameter] );
 
 ## Ask Argh to Interpret Command Line Arguments
 
-Call upon Argh's parse() function, passing it PHP's `$argv` array as its only argument.
+Call upon Argh's `parseArguments()` function, passing it PHP's `$argv` array as its only argument.
 
 ```
 $argh->parseArguments($argv);
