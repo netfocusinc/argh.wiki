@@ -2,7 +2,7 @@
 - [Introduction](Introduction)
 - [Installation](Installation)
 - [Using Argh](Usage)
-- [Rules](Rules)
+- [Argument Syntax](Rules)
 - [Parameters](Parameters)
 - [Arguments](Arguments)
 - [Examples](Examples)
