@@ -36,15 +36,19 @@ Argh allows you more control and more options over how your CLI script can handl
 Some of the things you can do with Argh include:
 - Accept all different types of syntax for arguments
 - Use _unmarked_ arguments (e.g. no dashes required)
-- Boolean options that can be switched on/off with flags (e.g. `d` `-d` `-debug` `--debug` `-d 1`
+- Boolean options that can be switched on/off with flags (e.g. `d` `-d` `-debug`)
+- Use multiple boolean flags together, with or without dashes (e.g. `-xvf` or `xvf`
+- Accept lists of values (e.g. `--ids=[1,22,45,67]`)
+- Define default values for parameters, when none is given on the command line
+- Handle _commands_ (e.g. `help` or `anything`)
+- Accept _unmarked_ variables without dashes or option names (e.g. `$ php myprogram.php hello`)
+- Create _usage_ guide for your CLI script with `$argh->usage()`
 
-Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept.
-
-
+Similarly to using `getopt()`, when you use Argh you specify the _options_ that you want your PHP CLI script to accept. 
 
 ### Parameters
 
-Argh uses the name _Parameters_ to refer to these options. Parameters can take on many types. There are parameters for boolean values, strings, lists, etc. Parameters are **named** (e.g. "message") and can have **flags** (e.g. -m) and **default** values.
+Argh uses the concept of a **Parameter** to refer to these options. Parameters can take on many types. There are parameters for boolean values, strings, lists, commands, etc. Parameters are _named_ (e.g. "message") and can have _flags_ (e.g. -m) and _default_ values. They can also have a _description_ that is used to create a _usage_ guide with `$argh->usage()`.
 
 Example:
 ```
@@ -52,7 +56,8 @@ Example:
 $message = StringParameter::createWithAttributes([
     'name' => 'message',
     'flag' => 'm',
-    'default' => 'Default Message'
+    'default' => 'No Ideas?',
+    'description' => 'A message to echo'
   ]
 );
 ```
