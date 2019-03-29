@@ -6,6 +6,11 @@ First, you need to [install Argh](Installation), using Composer or our [Phar Arc
 
 ## Your PHP CLI Script is Invoked
 
+In the following example:
+- Your PHP CLI script is invoked with the `php` binary
+- A _message_ option is included as a command line argument (using a single character "m" flag)
+- The value of the _message_ is `Hello World!`
+
 ```
 $ php myprogram.php -m 'Hello World!'
 ```
@@ -33,13 +38,7 @@ use netfocusinc\argh\StringParameter;
 
 ## Define a Parameter for Every Option
 
-In this example, we will define a single _message_ `Parameter`, using the `StringParameter` class. Once this is defined, your CLI program is ready to accept values for a _message_ on the command line.
-
-Example:
-```
--m 'Hello World!'
---message='Hello World!'
-```
+In this example, we will define a single _message_ `Parameter`, using the `StringParameter` class. 
 
 Argh defines different types of Parameters to fill specific needs (e.g. booleans, strings, commands). Read more about [different types of parameters](Parameters)
 
@@ -55,7 +54,7 @@ $messageParameter = StringParameter::createWithAttributes(
 );
 ```
 
-## Construct a New Argh Object Instance
+## Construct a New Argh Instance
 
 Argh's constructor accepts an array of Parameters.
 
