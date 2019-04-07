@@ -2,6 +2,8 @@
 
 > "Argh" is short for _Argument Helper_.
 
+[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/netfocusinc/argh/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/netfocusinc/argh/?branch=master)
+
 Argh! is a library that makes it easy to use command line arguments in your PHP command line interface (CLI) scripts.
 
 In the past, CLI script programmers would rely on the [$argv array](https://www.php.net/manual/en/features.commandline.usage.php) and the [getopt()](https://www.php.net/manual/en/function.getopt.php) function to access command line options. Both of these methods are extremely limiting. Creating your own system for handling more complex command line arguments can be tedious, and takes time away from your specific project goals.
