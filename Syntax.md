@@ -20,52 +20,44 @@ Argh uses 4 main types of command line syntax
 
 ### Hyphenated Boolean Flag
 
-**Example:** `-v`
+`-v`
 
-**Purpose:** Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
+Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
 
-**How to Use:**
 - You must define a BooleanParameter with a matching _flag_
 
 ### Hyphenated Multiple Boolean Flags 
 
-**Example:** `-xvf`
+`-xvf`
 
-**Purpose:** Used to set the values of multiple [BooleanParameters](/Parameters#BooleanParameter) to TRUE.
+Used to set the values of multiple [BooleanParameters](/Parameters#BooleanParameter) to TRUE.
 
-**How to Use:**
 - You must define multiple BooleanParameter
 - Each flag must match the _flags_ defined by a BooleanParameter
 
 ### Hyphenated Flag with Value
 
-**Examples:**
-- `-o TRUE` (Boolean)
-- `-o 3` (Integer)
-- `-o /path/to/file.txt` (String)
+`-o /path/to/file.txt` (String)
 
-**Purpose:** Used to set the value of a parameter. Can be used with multiple Parameter types, including booleans, commands, integers, strings.
+Used to set the value of a parameter. Can be used with multiple Parameter types, including booleans, commands, integers, strings.
 
-**How to Use:**
 - Works with multiple Parameter types
 - You must define a Parameter with a matching _flag_
 
 ### Hyphenated Flag with Quoted Value
 
-**Example:** `-m 'Hello World!`
+`-m 'Hello World!`
 
-**Purpose:** Used to set the value of a [StringParameter](Parameters#StringParameter), especially if the desired value contains spaces or special characters.
+Used to set the value of a [StringParameter](Parameters#StringParameter), especially if the desired value contains spaces or special characters.
 
-**How to Use:**
 - Define a StringParameter with a matching _flag_
 
 ### Hyphenated Flag with List
 
-**Example:** `-i [1, 2, 3]`
+`-i [1, 2, 3]`
 
-**Purpose:** Used to set the value of a [ListParameter](Parameters#ListParameter).
+Used to set the value of a [ListParameter](Parameters#ListParameter).
 
-**How to Use:**
 - Define a ListParameter with a matching _flag_
 - On the command line, wrap list values in brackets
 - Separate list values with commas (spaces are optional)
@@ -75,20 +67,18 @@ Argh uses 4 main types of command line syntax
 
 ### Hyphenated Boolean Parameter Name
 
-**Example:** `-verbose`
+`-verbose`
 
-**Purpose:** Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
+Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
 
-**How to Use:**
 - Define a BooleanParameter with matching _name_
 
 ### Hyphenated Parameter Name with Value
 
-**Example:** `-file /path/to/file.txt`
+`-file /path/to/file.txt`
 
-**Purpose:** Used to set the value of a parameter. Can be used with multiple Parameter types, include booleans, integers, strings.
+Used to set the value of a parameter. Can be used with multiple Parameter types, include booleans, integers, strings.
 
-**How to Use:**
 - Works with multiple Parameter types
 - You must define a Parameter with a matching _flag_
 
@@ -96,40 +86,38 @@ Argh uses 4 main types of command line syntax
 
 ### Double Hyphenated Boolean Parameter Name
 
-**Example:** `--verbose`
+`--verbose`
 
-**Purpose:** Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
+Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
 
-**How to Use:**
 - Define a BooleanParameter with matching _name_
 
 ### Double Hyphenated Parameter Name with Value
 
-**Examples:**
-- `--verbose=TRUE` (Boolean)
-- `--log-level=3` (Integer)
-- `--file=/path/to/file.txt` (String)
+`--file=/path/to/file.txt` (String)
 
-**Purpose:** Used to set the value of a Parameter. Can be used with multiple Parameter types, including booleans, commands, integers and strings.
+Used to set the value of a Parameter. Can be used with multiple Parameter types, including booleans, commands, integers and strings.
 
-**How to Use:**
 - Works with multiple Parameter types
 - You must define a Parameter with a matching _name_
 - On the command line, use an `=` between the Parameter _name_ and its value
 
 ### Double Hyphenated Parameter Name with Quoted Value
 
-**Example:** `--message='Hello World!'
+`--message='Hello World!'
 
-**Purpose:** Used to set the value of a [StringParameter](Parameters#StringParameter), especially when its desired value includes spaces or special characters.
+Used to set the value of a [StringParameter](Parameters#StringParameter), especially when its desired value includes spaces or special characters.
+
+- Define a StringParameter
+- Parameter must have a matching _name_
+- On the command line, wrap argument value with single quotes (double quotes are escaped by the shell)
 
 ### Double Hyphenated Parameter Name with List
 
-**Example:** `--ids=[1, 2, 3]`
+`--ids=[1, 2, 3]`
 
-**Purpose:** Used to set the value of a [ListParameter](Parameters#ListParameter).
+Used to set the value of a [ListParameter](Parameters#ListParameter).
 
-**How to Use:**
 - Define a ListParameter with a matching _name_
 - On the command line, wrap list values in brackets
 - Separate list values with commas (spaces are optional)
@@ -139,11 +127,43 @@ Argh uses 4 main types of command line syntax
 
 Unmarked arguments are not delimited with any prefix (e.g. hyphens, or double hyphens)
 
-### Unmarked Boolean Flags
+### Unmarked Boolean Flag
 
-**Example:** `v`
+`v`
 
-**Purpose:** Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
+Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
 
-**How to Use:**
-- You must define a BooleanParameter with a matching _flag_
+- Define a BooleanParameter
+- Parameter must have a matching _flag_
+
+### Unmarked Multiple Boolean Flags
+
+`xvf`
+
+Used to set the value of multiple [BooleanParameters](Parameters#BooleanParameter) to TRUE. This is a quick way to set multiple options at once.
+
+- Define multiple BooleanParameters
+- Each flag supplied on the command line, must match the _flag_ of a defined Parameter
+
+### Commands
+
+`help`
+
+Used to set the value of a [CommandParameter](Parameters#CommandParameter). Commands define a set of available _options_. For an argument supplied on the command line to be interpreted as a command, the value of the argument must match one of the CommandParameter's _options_.
+
+- Define a CommandParameter
+- The CommandParameter should include a set of _options_
+- On the command line, the argument must match one of the CommandParameter's _options_.
+
+### Unmarked Variables
+
+`somefile.txt`
+
+Used to collect variable arguments, that do not match a specific named Parameter. This can be useful with input/output file names, and more.
+
+- Define a [VariableParameter](Parameters#VariableParameter)
+- On the command line, supply a variable argument without any prefix or parameter name.
+
+# Custom Syntax Rules
+
+Argh can also interpret command line arguments using [Custom Rules](Customizing) that you define.
