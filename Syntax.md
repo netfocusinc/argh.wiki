@@ -11,12 +11,12 @@ When Argh encounters text supplied as command line arguments, it checks the text
 # Predefined Syntax Rules
 
 Argh uses 4 main types of command line syntax
-1. Hyphenated Flags `-x`
+1. [Hyphenated Flags](#hyphnenated-flags) `-x`
 2. Hyphenated Parameters `-file /path/to/somefile.txt`
 3. Double Hyphenated Parameters `--my-parameter=something`
 4. Unmarked Arguments (including flags, variables and commands)
 
-## 1. Hyphenated Flags
+## 1. <a name='hypenated-flags'>Hyphenated Flags</a>
 
 ### Hyphenated Boolean Flag
 
