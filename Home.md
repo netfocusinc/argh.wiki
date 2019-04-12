@@ -24,7 +24,7 @@ Use the navigation side-bar for quick access to this wiki's pages.
 - [Argh! 101](Introduction)
 - [Installation](Installation)
 - [Using Argh](Usage)
-- [Argument Syntax](Rules)
+- [Syntax](Syntax)
 - [Parameters](Parameters)
 - [Arguments](Arguments)
 - [Examples](Examples)
