@@ -6,7 +6,7 @@ When a user executes your script, the arguments they supply on the command line 
 
 **Example:**
 
-Your CLI script needs to accept an option for `logfile`, so when using Argh you define a Parameter named _logfile_
+Your CLI script needs to accept an option for `logfile`, so when using Argh you define a Parameter named _logfile_.
 
 ```
 $argh = new Argh(
@@ -41,7 +41,7 @@ If your CLI program is executed without providing a _logfile_ option, the value 
 
 ## Types of Parameters
 
-Argh provides different types of parameters for different purposes including
+Argh provides the follow 6 different types of parameters:
 
 1. [Booleans](#BooleanParameter)
 2. [Commands](#CommandParameter)
