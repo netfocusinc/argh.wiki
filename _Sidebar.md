@@ -4,7 +4,6 @@
 - [Using Argh](Usage)
 - [Syntax](Syntax)
 - [Parameters](Parameters)
-- [Arguments](Arguments)
 - [Examples](Examples)
 - [Customizing](Customizing)
 
