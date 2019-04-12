@@ -94,7 +94,7 @@ Argh uses 4 main types of command line syntax
 
 ## Double Hyphenated Parameters
 
-## Double Hyphenated Boolean Parameter Name
+### Double Hyphenated Boolean Parameter Name
 
 **Example:** `--verbose`
 
@@ -103,7 +103,7 @@ Argh uses 4 main types of command line syntax
 **How to Use:**
 - Define a BooleanParameter with matching _name_
 
-## Double Hyphenated Parameter Name with Value
+### Double Hyphenated Parameter Name with Value
 
 **Examples:**
 - `--verbose=TRUE` (Boolean)
@@ -116,3 +116,34 @@ Argh uses 4 main types of command line syntax
 - Works with multiple Parameter types
 - You must define a Parameter with a matching _name_
 - On the command line, use an `=` between the Parameter _name_ and its value
+
+### Double Hyphenated Parameter Name with Quoted Value
+
+**Example:** `--message='Hello World!'
+
+**Purpose:** Used to set the value of a [StringParameter](Parameters#StringParameter), especially when its desired value includes spaces or special characters.
+
+### Double Hyphenated Parameter Name with List
+
+**Example:** `--ids=[1, 2, 3]`
+
+**Purpose:** Used to set the value of a [ListParameter](Parameters#ListParameter).
+
+**How to Use:**
+- Define a ListParameter with a matching _name_
+- On the command line, wrap list values in brackets
+- Separate list values with commas (spaces are optional)
+- Lists can contain quoted values (e.g. `--message=[Hello, 'Great Big World!']`)
+
+## Unmarked Arguments
+
+Unmarked arguments are not delimited with any prefix (e.g. hyphens, or double hyphens)
+
+### Unmarked Boolean Flags
+
+**Example:** `v`
+
+**Purpose:** Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
+
+**How to Use:**
+- You must define a BooleanParameter with a matching _flag_
