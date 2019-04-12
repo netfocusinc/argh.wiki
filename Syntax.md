@@ -10,28 +10,109 @@ When Argh encounters text supplied as command line arguments, it checks the text
 
 # Predefined Syntax Rules
 
+Argh uses 4 main types of command line syntax
+- Hyphenated Flags `-x`
+- Hyphenated Parameters `-file`
+- Double Hyphenated Parameters `--my-parameter=something`
+- Unmarked Arguments (including flags, variables and commands)
+
+## Hyphenated Flags
+
 ### Hyphenated Boolean Flag
 
-Example: `-v`
+**Example:** `-v`
 
-Purpose: Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
+**Purpose:** Used to set the value of a [BooleanParameter](/Parameters#BooleanParameter) to TRUE.
 
-How to Use:
-- You must define a BooleanParameter
-- The BooleanParameter must define a _flag_
+**How to Use:**
+- You must define a BooleanParameter with a matching _flag_
 
 ### Hyphenated Multiple Boolean Flags 
 
-Example: `-xvf`
+**Example:** `-xvf`
 
-Used to set the values of multiple [BooleanParameters](/Parameters#BooleanParameter) to TRUE.
+**Purpose:** Used to set the values of multiple [BooleanParameters](/Parameters#BooleanParameter) to TRUE.
 
-How to Use:
+**How to Use:**
 - You must define multiple BooleanParameter
 - Each flag must match the _flags_ defined by a BooleanParameter
 
 ### Hyphenated Flag with Value
 
-Example: `-o /path/to/file.txt`
+**Examples:**
+- `-o TRUE` (Boolean)
+- `-o 3` (Integer)
+- `-o /path/to/file.txt` (String)
 
-Used to set the value of a parameter
+**Purpose:** Used to set the value of a parameter. Can be used with multiple Parameter types, including booleans, commands, integers, strings.
+
+**How to Use:**
+- Works with multiple Parameter types
+- You must define a Parameter with a matching _flag_
+
+### Hyphenated Flag with Quoted Value
+
+**Example:** `-m 'Hello World!`
+
+**Purpose:** Used to set the value of a [StringParameter](Parameters#StringParameter), especially if the desired value contains spaces or special characters.
+
+**How to Use:**
+- Define a StringParameter with a matching _flag_
+
+### Hyphenated Flag with List
+
+**Example:** `-i [1, 2, 3]`
+
+**Purpose:** Used to set the value of a [ListParameter](Parameters#ListParameter).
+
+**How to Use:**
+- Define a ListParameter with a matching _flag_
+- On the command line, wrap list values in brackets
+- Separate list values with commas (spaces are optional)
+- Lists can contain quoted values (e.g. `-m [Hello, 'Great Big World!']`)
+
+## Hyphenated Parameters
+
+### Hyphenated Boolean Parameter Name
+
+**Example:** `-verbose`
+
+**Purpose:** Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
+
+**How to Use:**
+- Define a BooleanParameter with matching _name_
+
+### Hyphenated Parameter Name with Value
+
+**Example:** `-file /path/to/file.txt`
+
+**Purpose:** Used to set the value of a parameter. Can be used with multiple Parameter types, include booleans, integers, strings.
+
+**How to Use:**
+- Works with multiple Parameter types
+- You must define a Parameter with a matching _flag_
+
+## Double Hyphenated Parameters
+
+## Double Hyphenated Boolean Parameter Name
+
+**Example:** `--verbose`
+
+**Purpose:** Used to set the value of a [BooleanParameter](Parameters#BooleanParameter) to TRUE.
+
+**How to Use:**
+- Define a BooleanParameter with matching _name_
+
+## Double Hyphenated Parameter Name with Value
+
+**Examples:**
+- `--verbose=TRUE` (Boolean)
+- `--log-level=3` (Integer)
+- `--file=/path/to/file.txt` (String)
+
+**Purpose:** Used to set the value of a Parameter. Can be used with multiple Parameter types, including booleans, commands, integers and strings.
+
+**How to Use:**
+- Works with multiple Parameter types
+- You must define a Parameter with a matching _name_
+- On the command line, use an `=` between the Parameter _name_ and its value
