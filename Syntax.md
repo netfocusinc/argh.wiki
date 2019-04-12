@@ -11,12 +11,12 @@ When Argh encounters text supplied as command line arguments, it checks the text
 # Predefined Syntax Rules
 
 Argh uses 4 main types of command line syntax
-1. [Hyphenated Flags](#hyphnenated-flags) `-x`
-2. Hyphenated Parameters `-file /path/to/somefile.txt`
-3. Double Hyphenated Parameters `--my-parameter=something`
-4. Unmarked Arguments (including flags, variables and commands)
+1. [Hyphenated Flags](#1) `-x`
+2. [Hyphenated Parameters](#2) `-file /path/to/somefile.txt`
+3. [Double Hyphenated Parameters](#3) `--my-parameter=something`
+4. [Unmarked Arguments](#4) (including flags, variables and commands)
 
-## 1. <a name='hypenated-flags'>Hyphenated Flags</a>
+## <a name='1'>1. Hyphenated Flags</a>
 
 ### Hyphenated Boolean Flag
 
@@ -63,7 +63,7 @@ Used to set the value of a [ListParameter](Parameters#ListParameter).
 - Separate list values with commas (spaces are optional)
 - Lists can contain quoted values (e.g. `-m [Hello, 'Great Big World!']`)
 
-## 2. Hyphenated Parameters
+## <a name='2'>2. Hyphenated Parameters</a>
 
 ### Hyphenated Boolean Parameter Name
 
@@ -82,7 +82,7 @@ Used to set the value of a parameter. Can be used with multiple Parameter types,
 - Works with multiple Parameter types
 - You must define a Parameter with a matching _flag_
 
-## 3. Double Hyphenated Parameters
+## <a name='3'>3. Double Hyphenated Parameters</a>
 
 ### Double Hyphenated Boolean Parameter Name
 
@@ -123,7 +123,7 @@ Used to set the value of a [ListParameter](Parameters#ListParameter).
 - Separate list values with commas (spaces are optional)
 - Lists can contain quoted values (e.g. `--message=[Hello, 'Great Big World!']`)
 
-## 4. Unmarked Arguments
+## <a name='4'>4. Unmarked Arguments</a>
 
 Unmarked arguments are not delimited with any prefix (e.g. hyphens, or double hyphens)
 
