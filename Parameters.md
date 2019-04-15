@@ -101,14 +101,3 @@ Argh provides the follow 6 different types of parameters:
 6. [Variables](VariableParameter)
 
 
-## <a name='CommandParameter'>2. Command Parameters</a>
-
-## <a name='IntegerParameter'>3. Integer Parameters</a>
-
-## <a name='ListParameter'>4. List Parameters</a>
-
-## <a name='StringParameter'>5. String Parameters</a>
-
-## <a name='VariableParameter'>6. Variable Parameters</a>
-
-
