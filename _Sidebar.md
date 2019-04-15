@@ -4,6 +4,8 @@
 - [Using Argh](Usage)
 - [Syntax](Syntax)
 - [Parameters](Parameters)
+- [Boolean Parameters](BooleanParameter)
+
 - [Examples](Examples)
 - [Customizing](Customizing)
 
