@@ -8,7 +8,7 @@
 - [Commands](CommandParameter)
 - [Integers](IntegerParameter)
 - [Lists](ListParmeter)
-- [String](StringParameter)
+- [Strings](StringParameter)
 - [Variables](VariableParameter)
 - [Examples](Examples)
 - [Customizing](Customizing)
