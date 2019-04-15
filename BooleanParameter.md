@@ -1,4 +1,4 @@
-## <a name='BooleanParameter'>1. Boolean Parameters</a>
+## Boolean Parameters
 
 BooleanParameter's are used anywhere you need a TRUE or FALSE option, such as enabling _verbose_ output, or putting your script into a _debug_ mode.
 
