@@ -4,8 +4,12 @@
 - [Using Argh](Usage)
 - [Syntax](Syntax)
 - [Parameters](Parameters)
-- [Boolean Parameters](BooleanParameter)
-
+- [Booleans](BooleanParameter)
+- [Commands](CommandParameter)
+- [Integers](IntegerParameter)
+- [Lists](ListParmeter)
+- [String](StringParameter)
+- [Variables](VariableParameter)
 - [Examples](Examples)
 - [Customizing](Customizing)
 
