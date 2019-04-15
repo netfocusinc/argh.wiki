@@ -39,7 +39,7 @@ If your CLI program is executed without providing a _logfile_ option, the value 
 
 # Creating Parameters
 
-Select the [type of parameter](Parameters#types) to use, and call its static `createWithAttributes()` function. This function accepts an associate array of attributes and returns a Parameter.
+Select the [type of parameter](Parameters#types) to use, and call its static `createWithAttributes()` function. This function accepts an associative array of attributes and returns a (subtype of) Parameter.
 
 ```
 $logfileParameter = StringParameter::createWithAttributes(
@@ -61,19 +61,23 @@ Every parameter can have the following attributes
 
 - Command line options are set using a parameters name. `--message = 'Hello World!'`
 - Access to a parameters value is available by referring to this name. `$argh->message`
+- Thoughtfully chosen _names_ will help to self document the purpose of a parameter in your script
 
 **`flag`** : char
 
 - Provides a shorthand for setting command line options. E.g. `-m 'Hello World!'`
 - Access to a parameter's value is a available by referring to this flag. `$argh->m`
+- Using a parameters _name_ to access its value increases your scripts readability
 
 **`required`** : bool
 
-- Specifies if this is a required option for executing your script
+- Use required parameters to designate options that are necessary for your CLI script
+- Argh will throw an `ArghException` when a `required` parameter is left out of command line options
 
 **`default`** : mixed
 
-- The default value for a parameter. This is useful in situations where a option is not supplied on the command line.
+- The default value for a parameter.
+- Useful in situations where a option is not supplied on the command line.
 
 **`description`** : string
 
@@ -98,14 +102,56 @@ Argh provides the follow 6 different types of parameters:
 
 ## <a name='BooleanParameter'>1. Boolean Parameters</a>
 
-BooleanParameter's are used anywhere you need a TRUE or FALSE option. This type of parameter is very useful as a "switch", to turn features of your script ON or OFF.
+BooleanParameter's are used anywhere you need a TRUE or FALSE option, such as enabling _verbose_ output, or putting your script into a _debug_ mode.
 
-**Example Uses:**
-- _debug_ mode
-- _verbose_ output
-- _force_ a command to complete
+Generally, a boolean option always starts out FALSE. If you don't specify otherwise, a BooleanParameter will always default to FALSE.
 
-More about using [Boolean Parameters](Boolean Parameters)
+Boolean options can be set (that is to say, their value is changed from FALSE to TRUE), by referencing their parameter name (or flag) in a command line option. You do not need to provide a value for boolean options on the command line to set their value to TRUE.
+
+Any of the following command line options will result in a TRUE value for a boolean parameter.
+
+- `--verbose`
+- `-verbose`
+- `-v`
+- `v`
+
+The value of a boolean option can also be set explicitly. Any value interpreted as "not false" will result in a TRUE value for a boolean parameter.
+
+- `--verbose=true`
+- `-verbose Y`
+- `-v 1`
+
+The following command line options are interpreted as FALSE. 
+
+- `0`
+- `false`
+- `False`
+- `FALSE`
+- `off`
+- `Off`
+- `OFF`
+
+### Example Using Boolean Parameter
+
+```
+$argh = new Argh(
+  [
+    BooleanParameter::createWithAttributes(
+      [
+        'name' => 'debug',
+        'flag' => 'd',
+        'description' => 'Print a helpful message'
+      ]
+  ]
+);
+
+$argh->parseArguments($argv);
+
+if($argh->debug) {
+  echo 'This script does not do anything useful.' . PHP_EOL;
+}
+```
+
 
 ## <a name='CommandParameter'>2. Command Parameters</a>
 
