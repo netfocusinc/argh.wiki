@@ -39,7 +39,7 @@ If your CLI program is executed without providing a _logfile_ option, the value 
 
 # Creating Parameters
 
-Select the [type of parameter](Parameters#types) to use, and call its static `createWithAttributes(array $attributes)` function. This function accepts an associate array of attributes and returns a Parameter.
+Select the [type of parameter](Parameters#types) to use, and call its static `createWithAttributes()` function. This function accepts an associate array of attributes and returns a Parameter.
 
 ```
 $logfileParameter = StringParameter::createWithAttributes(
@@ -57,15 +57,15 @@ $logfileParameter = StringParameter::createWithAttributes(
 
 Every parameter can have the following attributes
 
-**`name`** : String
+**`name`** : string
 
-- Command line options are set using a parameters name. E.g. `--message = 'Hello World!'
-- Access to a parameters value is available by referring to this name. E.g. `$argh->message`
+- Command line options are set using a parameters name. `--message = 'Hello World!'`
+- Access to a parameters value is available by referring to this name. `$argh->message`
 
 **`flag`** : char
 
 - Provides a shorthand for setting command line options. E.g. `-m 'Hello World!'`
-- Access to a parameter's value is a available by referring to this flag. E.g. `$argh->m`
+- Access to a parameter's value is a available by referring to this flag. `$argh->m`
 
 **`required`** : bool
 
@@ -75,7 +75,7 @@ Every parameter can have the following attributes
 
 - The default value for a parameter. This is useful in situations where a option is not supplied on the command line.
 
-**`description`** : String
+**`description`** : string
 
 - Leveraged by Argh's `usage()` function to create command line instructions for users of your CLI script.
 
