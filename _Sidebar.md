@@ -2,7 +2,7 @@
 - [Introduction](Introduction)
 - [Installation](Installation)
 - [Using Argh](Usage)
-- [Syntax](Syntax)
+- [Option Syntax](Syntax)
 - [Parameters](Parameters)
 - [Booleans](BooleanParameter)
 - [Commands](CommandParameter)
