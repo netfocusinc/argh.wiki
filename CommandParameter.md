@@ -14,6 +14,7 @@ $argh = new Argh(
     CommandParameter::createWithAttributes(
       [
         'name' => 'cmd',
+        'flag' => 'c',
         'required' => FALSE,
         'options' => ['help','add','subtract'],
         'description' => 'A command to run'
@@ -38,4 +39,33 @@ switch($argh->cmd) {
   default:
     echo $argh->usage();
 }
+```
+
+### Example Output
+
+```
+$ php myscript.php help
+Usage: myscript.php
+
+COMMANDS:
+help
+add
+subtract
+
+$ php myscript.php add
+1+1=2
+
+$ php myscript.php subtract
+1-1=0
+```
+
+### Command Line Syntax
+
+Command Parameters can be set using command line options with any of usual syntax, including just listing a valid _option_ for the command.
+
+```
+$ php myscript.php help
+$ php myscript.php --cmd=help
+$ php myscript.php -cmd help
+$ php myscript.php -c help
 ```
