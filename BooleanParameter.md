@@ -1,4 +1,4 @@
-## Boolean Parameters
+# Boolean Parameters
 
 BooleanParameter's are used anywhere you need a TRUE or FALSE option, such as enabling _verbose_ output, or putting your script into a _debug_ mode.
 
@@ -29,7 +29,7 @@ The following command line options are interpreted as FALSE.
 - `Off`
 - `OFF`
 
-### Example Using Boolean Parameter
+## Example Using Boolean Parameter
 
 ```
 $argh = new Argh(
