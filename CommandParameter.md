@@ -19,6 +19,7 @@ $argh = new Argh(
         'options' => ['help','add','subtract'],
         'description' => 'A command to run'
       ]
+    )
   ]
 );
 
