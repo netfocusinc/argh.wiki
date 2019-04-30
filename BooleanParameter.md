@@ -40,6 +40,7 @@ $argh = new Argh(
         'flag' => 'd',
         'description' => 'Print a helpful message'
       ]
+    )
   ]
 );
 
