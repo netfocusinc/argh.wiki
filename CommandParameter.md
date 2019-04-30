@@ -24,12 +24,17 @@ $argh = new Argh(
 $argh->parseArguments($argv);
 
 switch($argh->cmd) {
+
   case 'add':
     echo '1+1=2' . PHP_EOL;
     break;
+
   case 'substract':
     echo '1-1=0' . PHP_EOL;
+    break;
+
   case 'help':
+
   default:
     echo $argh->usage();
 }
