@@ -9,7 +9,7 @@ This assumes you have already installed Composer. If you are new to Composer, se
 ```
 $ composer require netfocusinc/argh
 
-$php vendor/netfocusinc/argh/bin/argh.php about
+$ php vendor/netfocusinc/argh/bin/argh.php about
 Argh! by Benjamin Hough, Net Focus Inc.
 ```
 
